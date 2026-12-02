@@ -36,7 +36,7 @@ async function runGraphDevicesTests(contextMap = {}) {
 		}
 		try {
 			const builder = new MLGraphBuilder(context);
-			const a = builder.input('A', { dataType: 'float32', shape: [] });
+			const a = builder.input('A', { dataType: 'float16', shape: [1, 1, 4, 4] });
 			const graph = await builder.build({ o: builder.add(a, a) });
 			const devices = graph.devices;
 			setGraphDevicesCell(
