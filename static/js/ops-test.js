@@ -53,7 +53,7 @@ function setOperationStatus(device, op, status, message = '') {
 	}
 }
 
-async function runSingleOperationTest(context, opName, testSpec) {
+async function runSingleOperationTest(context, opName, testSpec, meta = {}) {
 	const builder = new MLGraphBuilder(context);
 	const operands = {};
 	const inputTensors = {};
@@ -78,6 +78,7 @@ async function runSingleOperationTest(context, opName, testSpec) {
 
 	const outputOperand = testSpec.build(builder, operands);
 	const graph = await builder.build({ output: outputOperand });
+	meta.devices = graph.devices;
 	const outputDescriptor = normalizeDescriptor(testSpec.expected);
 	const expectedLength = product(outputDescriptor.shape);
 	const expected = createTypedArrayFromSpec(testSpec.expected);
@@ -86,7 +87,7 @@ async function runSingleOperationTest(context, opName, testSpec) {
 	}
 
 	const actual = await readGraphOutput(context, graph, outputDescriptor, 'output', inputTensors);
-	return { ...compareWithTolerance(actual, expected, outputDescriptor.dataType), devices: graph.devices };
+	return compareWithTolerance(actual, expected, outputDescriptor.dataType);
 }
 
 async function runOperationTests(contextMap = {}) {
@@ -99,23 +100,28 @@ async function runOperationTests(contextMap = {}) {
 	for (const device of devices) {
 		const context = contextMap[device];
 		for (const op of operationNames) {
+			const meta = {};
+			const withDevices = text => {
+				const actual = Array.isArray(meta.devices) ? (meta.devices.join(', ') || 'none') : 'n/a';
+				return `${text}\nExpected device: ${device}\nActual device: ${actual}`;
+			};
 			if (!context) {
-				setOperationStatus(device, op, 'na', `WebNN ${device.toUpperCase()}: Not Supported - Context not available.`);
+				setOperationStatus(device, op, 'na', withDevices(`WebNN ${device.toUpperCase()}: Not Supported - Context not available.`));
 				continue;
 			}
 			try {
-				const result = await runSingleOperationTest(context, op, operationTests[op]);
+				const result = await runSingleOperationTest(context, op, operationTests[op], meta);
 				if (typeof recordGraphDevices === 'function') {
-					recordGraphDevices(device, op, result.devices);
+					recordGraphDevices(device, op, meta.devices);
 				}
 				if (result.pass) {
-					setOperationStatus(device, op, 'pass', `WebNN ${device.toUpperCase()}: Passed`);
+					setOperationStatus(device, op, 'pass', withDevices(`WebNN ${device.toUpperCase()}: Passed`));
 				} else {
-					setOperationStatus(device, op, 'fail', `WebNN ${device.toUpperCase()}: Failed - ${result.message}`);
+					setOperationStatus(device, op, 'fail', withDevices(`WebNN ${device.toUpperCase()}: Failed - ${result.message}`));
 				}
 			} catch (error) {
 				console.error(`Operation test failed for ${op} on ${device}:`, error);
-				setOperationStatus(device, op, 'fail', `WebNN ${device.toUpperCase()}: Failed - ${error.message ?? 'Operation test failed.'}`);
+				setOperationStatus(device, op, 'fail', withDevices(`WebNN ${device.toUpperCase()}: Failed - ${error.message ?? 'Operation test failed.'}`));
 			}
 		}
 	}

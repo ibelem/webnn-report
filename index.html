@@ -99,14 +99,14 @@
       </div>
       <div class="idl graph-devices">
         <div>
-          <div class="title">MLGraph.devices · add probe</div>
+          <div class="title" title="Builds one minimal add graph (float32 scalar, A + A) per requested device and shows its graph.devices. Reflects device selection itself; a value other than the requested device means a fallback.">MLGraph.devices · add probe</div>
           <div class="item">gpu</div>
           <div class="value" id="graph-devices-probe-gpu"></div>
           <div class="item">cpu</div>
           <div class="value" id="graph-devices-probe-cpu"></div>
           <div class="item">npu</div>
           <div class="value" id="graph-devices-probe-npu"></div>
-          <div class="title">MLGraph.devices · all ops</div>
+          <div class="title" title="Tallies graph.devices over every op test graph for each requested device. Reveals op-level fallback; hover a value to list ops not running solely on the requested device.">MLGraph.devices · all ops</div>
           <div class="item">gpu</div>
           <div class="value" id="graph-devices-ops-gpu"></div>
           <div class="item">cpu</div>

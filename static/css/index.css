@@ -156,7 +156,8 @@ header {
   align-items: center;
 }
 
-.op-support-limits-unique {
+.op-support-limits-unique,
+.graph-devices {
   margin-top: 10px;
 }
 
