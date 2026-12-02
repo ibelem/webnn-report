@@ -51,6 +51,34 @@ const idlTests = [
 	},
 	{
 		interface: 'ML',
+		name: 'accelerated: true',
+		test: async () => {
+			if (!navigator.ml) return false;
+			try {
+				const ctx = await navigator.ml.createContext({ accelerated: true });
+				return !!ctx;
+			} catch (e) {
+				console.warn('IDL test "accelerated: true" failed:', e);
+				return false;
+			}
+		}
+	},
+	{
+		interface: 'ML',
+		name: 'accelerated: false',
+		test: async () => {
+			if (!navigator.ml) return false;
+			try {
+				const ctx = await navigator.ml.createContext({ accelerated: false });
+				return !!ctx;
+			} catch (e) {
+				console.warn('IDL test "accelerated: false" failed:', e);
+				return false;
+			}
+		}
+	},
+	{
+		interface: 'ML',
 		name: 'createContext',
 		test: () => navigator.ml && typeof navigator.ml.createContext === 'function'
 	},
@@ -99,6 +127,11 @@ const idlTests = [
 	},
 	{
 		interface: 'MLContext',
+		name: 'createExportableTensor',
+		test: () => typeof window.MLContext?.prototype?.createExportableTensor === 'function'
+	},
+	{
+		interface: 'MLContext',
 		name: 'readTensor',
 		test: async () => {
 			if (!navigator.ml) return false;
@@ -127,6 +160,11 @@ const idlTests = [
 	},
 	{
 		interface: 'MLContext',
+		name: 'exportToGPU',
+		test: () => typeof window.MLContext?.prototype?.exportToGPU === 'function'
+	},
+	{
+		interface: 'MLContext',
 		name: 'opSupportLimits',
 		test: async () => {
 			if (!navigator.ml) return false;
@@ -152,6 +190,11 @@ const idlTests = [
 				return false;
 			}
 		}
+	},
+	{
+		interface: 'MLContext',
+		name: 'accelerated',
+		test: () => 'accelerated' in (window.MLContext?.prototype ?? {})
 	},
 	{
 		interface: 'MLContext',

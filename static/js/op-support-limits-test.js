@@ -4,6 +4,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "int64",
         "int8"
@@ -13,6 +14,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "int64",
         "int8"
@@ -24,6 +26,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -38,6 +42,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -52,6 +58,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -68,6 +76,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -90,6 +100,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -111,13 +123,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -125,37 +139,43 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "mean": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "scale": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "variance": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -164,6 +184,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -178,6 +200,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -193,13 +217,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -208,6 +234,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -222,6 +250,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -238,6 +268,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -252,6 +284,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -267,6 +301,8 @@ const opSupportLimitsDefinedInSpec = {
     "dataTypes": [
       "float32",
       "float16",
+      "bfloat16",
+      "float8e4m3",
       "int32",
       "uint32",
       "int64",
@@ -281,25 +317,29 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "filter": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -307,25 +347,29 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "filter": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -333,13 +377,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -348,28 +394,22 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
-        "int8",
-        "int4",
-        "uint64",
-        "uint8",
-        "uint4"
+        "uint64"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
-        "int8",
-        "int4",
-        "uint64",
-        "uint8",
-        "uint4"
+        "uint64"
       ]
     }
   },
@@ -379,19 +419,22 @@ const opSupportLimitsDefinedInSpec = {
         "int32",
         "uint32",
         "int8",
-        "uint8"
+        "uint8",
+        "float8e4m3"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "scale": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "zeroPoint": {
@@ -399,7 +442,8 @@ const opSupportLimitsDefinedInSpec = {
         "int32",
         "uint32",
         "int8",
-        "uint8"
+        "uint8",
+        "float8e4m3"
       ]
     }
   },
@@ -408,6 +452,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -422,6 +468,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -436,6 +484,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -451,13 +501,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -466,6 +518,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -478,6 +532,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -496,13 +552,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -510,13 +568,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -525,6 +585,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -539,6 +601,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -554,13 +618,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -576,6 +642,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -590,6 +658,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -613,6 +683,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -627,6 +699,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -650,6 +724,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -664,6 +740,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -679,13 +757,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -693,25 +773,29 @@ const opSupportLimitsDefinedInSpec = {
     "a": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "b": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "c": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -720,6 +804,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -734,6 +820,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -755,6 +843,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -769,6 +859,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -789,49 +881,57 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "initialHiddenState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output0": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output1": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentBias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "weight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -839,43 +939,50 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "hiddenState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentBias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "weight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -883,13 +990,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -897,13 +1006,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -912,6 +1023,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -926,6 +1039,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -941,6 +1056,8 @@ const opSupportLimitsDefinedInSpec = {
     "dataTypes": [
       "float32",
       "float16",
+      "bfloat16",
+      "float8e4m3",
       "int32",
       "uint32",
       "int64",
@@ -955,25 +1072,29 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "scale": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -981,7 +1102,9 @@ const opSupportLimitsDefinedInSpec = {
     "a": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16",
+        "float8e4m3"
       ]
     },
     "output": {
@@ -994,7 +1117,9 @@ const opSupportLimitsDefinedInSpec = {
     "a": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16",
+        "float8e4m3"
       ]
     },
     "output": {
@@ -1007,13 +1132,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1021,25 +1148,29 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "scale": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1047,13 +1178,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1062,6 +1195,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1076,6 +1211,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1097,6 +1234,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1111,6 +1250,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1131,13 +1272,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1145,13 +1288,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1222,67 +1367,78 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "initialCellState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "initialHiddenState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output0": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output1": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output2": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "peepholeWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentBias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "weight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1290,61 +1446,71 @@ const opSupportLimitsDefinedInSpec = {
     "bias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "cellState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "hiddenState": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output0": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output1": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "peepholeWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentBias": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "recurrentWeight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "weight": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1352,19 +1518,22 @@ const opSupportLimitsDefinedInSpec = {
     "a": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "b": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1373,6 +1542,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1387,6 +1558,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1401,6 +1574,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1417,6 +1592,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1431,6 +1608,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1448,6 +1627,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1462,6 +1643,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1476,6 +1659,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1492,6 +1677,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1506,6 +1693,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1520,6 +1709,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1536,6 +1727,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1545,6 +1737,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1556,6 +1749,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1570,6 +1765,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1590,6 +1787,8 @@ const opSupportLimitsDefinedInSpec = {
     "dataTypes": [
       "float32",
       "float16",
+      "bfloat16",
+      "float8e4m3",
       "int32",
       "uint32",
       "int64",
@@ -1605,6 +1804,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1619,6 +1820,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1635,6 +1838,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1649,6 +1854,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1663,6 +1870,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1680,6 +1889,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1689,6 +1899,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1698,6 +1909,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1708,7 +1920,8 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
@@ -1716,13 +1929,15 @@ const opSupportLimitsDefinedInSpec = {
         "int8",
         "uint8",
         "int32",
-        "uint32"
+        "uint32",
+        "float8e4m3"
       ]
     },
     "scale": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "zeroPoint": {
@@ -1730,7 +1945,8 @@ const opSupportLimitsDefinedInSpec = {
         "int8",
         "uint8",
         "int32",
-        "uint32"
+        "uint32",
+        "float8e4m3"
       ]
     }
   },
@@ -1738,13 +1954,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1753,6 +1971,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1763,6 +1982,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1774,13 +1994,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1788,13 +2010,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1802,13 +2026,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1817,6 +2043,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1831,6 +2059,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1846,13 +2076,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -1861,6 +2093,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1875,6 +2109,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -1891,6 +2127,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1901,6 +2138,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1913,6 +2151,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1923,6 +2162,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1935,6 +2175,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1945,6 +2186,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "uint32",
         "int64",
@@ -1957,6 +2199,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1966,6 +2209,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int64",
         "int32",
         "int8"
@@ -1977,6 +2221,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "uint8",
         "int8"
       ]
@@ -1985,6 +2230,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "uint8",
         "int8"
       ]
@@ -1995,6 +2241,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2009,6 +2257,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2025,6 +2275,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2039,6 +2291,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2054,13 +2308,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2076,6 +2332,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2090,6 +2348,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2104,6 +2364,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2127,6 +2389,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2141,6 +2405,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2155,6 +2421,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2170,13 +2438,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2185,6 +2455,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "int64",
         "int8"
@@ -2194,6 +2465,7 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
         "int32",
         "int64",
         "int8"
@@ -2204,13 +2476,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2219,6 +2493,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2233,6 +2509,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2248,13 +2526,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2262,13 +2542,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2276,13 +2558,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2291,6 +2575,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2305,6 +2591,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2320,13 +2608,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2335,6 +2625,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2349,6 +2641,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2363,6 +2657,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2378,13 +2674,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2392,13 +2690,15 @@ const opSupportLimitsDefinedInSpec = {
     "input": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     },
     "output": {
       "dataTypes": [
         "float32",
-        "float16"
+        "float16",
+        "bfloat16"
       ]
     }
   },
@@ -2407,6 +2707,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2421,6 +2723,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2437,6 +2741,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2451,6 +2757,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2467,6 +2775,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2481,6 +2791,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2502,6 +2814,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2516,6 +2830,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",
@@ -2530,6 +2846,8 @@ const opSupportLimitsDefinedInSpec = {
       "dataTypes": [
         "float32",
         "float16",
+        "bfloat16",
+        "float8e4m3",
         "int32",
         "uint32",
         "int64",

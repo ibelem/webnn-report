@@ -43,7 +43,9 @@ function buildOpSupportLimitsGrid() {
       className: 'float',
       entries: [
         { type: 'float16', label: 'f16' },
-        { type: 'float32', label: 'f32' }
+        { type: 'float32', label: 'f32' },
+        { type: 'bfloat16', label: 'bf16' },
+        { type: 'float8e4m3', label: 'f8' }
       ]
     },
     {
