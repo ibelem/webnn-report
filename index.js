@@ -302,6 +302,7 @@ function addOpsList() {
     const opLabel = document.createElement('div');
     opLabel.className = 'op';
     opLabel.textContent = op;
+    opLabel.title = op;
     list.appendChild(opLabel);
 
     devices.forEach(device => {
