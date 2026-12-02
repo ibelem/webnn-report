@@ -56,7 +56,7 @@ const idlTests = [
 			if (!navigator.ml) return false;
 			try {
 				const ctx = await navigator.ml.createContext({ accelerated: true });
-				return !!ctx;
+				return ctx.accelerated === true;
 			} catch (e) {
 				console.warn('IDL test "accelerated: true" failed:', e);
 				return false;
@@ -70,7 +70,7 @@ const idlTests = [
 			if (!navigator.ml) return false;
 			try {
 				const ctx = await navigator.ml.createContext({ accelerated: false });
-				return !!ctx;
+				return ctx.accelerated === false;
 			} catch (e) {
 				console.warn('IDL test "accelerated: false" failed:', e);
 				return false;
@@ -215,6 +215,11 @@ const idlTests = [
 		interface: 'MLGraph',
 		name: 'destroy',
 		test: () => typeof window.MLGraph?.prototype?.destroy === 'function'
+	},
+	{
+		interface: 'MLGraph',
+		name: 'devices',
+		test: () => 'devices' in (window.MLGraph?.prototype ?? {})
 	},
 	// MLOperand interface
 	{

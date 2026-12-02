@@ -12,8 +12,16 @@ async function runTests() {
     contexts = (await runOpSupportLimitsTests()) ?? {};
   }
 
+  if (typeof runGraphDevicesTests === 'function') {
+    await runGraphDevicesTests(contexts);
+  }
+
   if (typeof runOperationTests === 'function') {
     await runOperationTests(contexts);
+  }
+
+  if (typeof renderGraphDevicesTally === 'function') {
+    renderGraphDevicesTally();
   }
 }
 

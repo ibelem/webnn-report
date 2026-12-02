@@ -86,7 +86,7 @@ async function runSingleOperationTest(context, opName, testSpec) {
 	}
 
 	const actual = await readGraphOutput(context, graph, outputDescriptor, 'output', inputTensors);
-	return compareWithTolerance(actual, expected, outputDescriptor.dataType);
+	return { ...compareWithTolerance(actual, expected, outputDescriptor.dataType), devices: graph.devices };
 }
 
 async function runOperationTests(contextMap = {}) {
@@ -105,6 +105,9 @@ async function runOperationTests(contextMap = {}) {
 			}
 			try {
 				const result = await runSingleOperationTest(context, op, operationTests[op]);
+				if (typeof recordGraphDevices === 'function') {
+					recordGraphDevices(device, op, result.devices);
+				}
 				if (result.pass) {
 					setOperationStatus(device, op, 'pass', `WebNN ${device.toUpperCase()}: Passed`);
 				} else {

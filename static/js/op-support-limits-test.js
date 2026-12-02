@@ -3005,10 +3005,9 @@ async function getOSandVersion() {
 }
 
 const backendLabels = {
-  tflite: 'TensorFlow Lite',
+  tflite: 'LiteRT',
   coreml: 'Core ML',
   onnx: 'ONNX Runtime (Windows ML)',
-  directml: 'DirectML',
   unknown: 'unknown'
 };
 
@@ -3043,7 +3042,6 @@ function determineCandidateBackends(osInfo) {
       if (typeof major === 'number' && major >= 15) {
         order.push('onnx');
       }
-      order.push('directml');
       order.push('tflite');
       break;
     }
@@ -3106,14 +3104,6 @@ async function backendDetection(limits) {
       id: 'onnx',
       reason: '4-bit tensor data types are exposed, which is characteristic of the ONNX Runtime backend.',
       confidence: 'medium'
-    });
-  }
-
-  if (!heuristics.length && layout === 'nchw' && inputTypes.size > 0) {
-    heuristics.push({
-      id: 'directml',
-      reason: 'Channels-first layout with broad tensor support and no 4-bit types points to DirectML.',
-      confidence: 'low'
     });
   }
 
