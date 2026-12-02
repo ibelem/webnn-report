@@ -10,7 +10,11 @@ function formatGraphDevices(requested, devices) {
 	if (!Array.isArray(devices)) {
 		return 'n/a';
 	}
-	const list = devices.join(', ') || 'none';
+	// The ONNX Runtime backend returns an empty list because it does not report per-graph devices yet.
+	if (devices.length === 0) {
+		return 'not reported';
+	}
+	const list = devices.join(', ');
 	return isGraphDevicesFallback(requested, devices) ? `${list} (fallback)` : list;
 }
 
@@ -48,7 +52,7 @@ async function runGraphDevicesTests(contextMap = {}) {
 }
 
 function recordGraphDevices(device, op, devices) {
-	if (!Array.isArray(devices)) return;
+	if (!Array.isArray(devices) || devices.length === 0) return;
 	const tally = graphDevicesTally[device] ?? (graphDevicesTally[device] = { counts: {}, fallbackOps: [] });
 	const key = [...devices].sort().join('+') || 'none';
 	tally.counts[key] = (tally.counts[key] ?? 0) + 1;

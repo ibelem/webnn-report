@@ -218,10 +218,8 @@ async function runOperationTests(contextMap = {}) {
 		let context = contextMap[device];
 		for (const op of operationNames) {
 			const meta = {};
-			const withDevices = text => {
-				const actual = Array.isArray(meta.devices) ? (meta.devices.join(', ') || 'none') : 'n/a';
-				return `${text}\nExpected device: ${device}\ngraph.devices: ${actual}`;
-			};
+			// Raw graph.devices value; undefined when no graph was built.
+			const withDevices = text => `${text}\nExpected device: ${device}\ngraph.devices: ${JSON.stringify(meta.devices)}`;
 			if (!context) {
 				setOperationStatus(device, op, 'na', withDevices(`WebNN ${device.toUpperCase()}: Not Supported - Context not available.`));
 				continue;
