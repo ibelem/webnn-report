@@ -3,6 +3,7 @@
 		return;
 	}
 	const spec = {
+		useInputTensors: true,
 		inputs: {
 			castInput: {
 				descriptor: { dataType: 'float16', shape: [2, 2, 2, 3] },

@@ -56,6 +56,7 @@ function setOperationStatus(device, op, status, message = '') {
 async function runSingleOperationTest(context, opName, testSpec) {
 	const builder = new MLGraphBuilder(context);
 	const operands = {};
+	const inputTensors = {};
 	for (const [name, spec] of Object.entries(testSpec.inputs)) {
 		const normalized = normalizeDescriptor(spec);
 		const data = createTypedArrayFromSpec(spec);
@@ -63,10 +64,16 @@ async function runSingleOperationTest(context, opName, testSpec) {
 		if (data.length !== expectedLength) {
 			throw new Error(`Input ${name} for ${opName} expects ${expectedLength} values but received ${data.length}.`);
 		}
-		operands[name] = builder.constant(
-			{ dataType: normalized.dataType, shape: normalized.shape },
-			data
-		);
+		const descriptor = { dataType: normalized.dataType, shape: normalized.shape };
+		if (testSpec.useInputTensors) {
+			// Chromium returns zeros for a constant float16 -> float32 cast, so feed data through a graph input like WPT does.
+			operands[name] = builder.input(name, descriptor);
+			const tensor = await context.createTensor({ ...descriptor, writable: true });
+			context.writeTensor(tensor, data);
+			inputTensors[name] = tensor;
+		} else {
+			operands[name] = builder.constant(descriptor, data);
+		}
 	}
 
 	const outputOperand = testSpec.build(builder, operands);
@@ -78,7 +85,7 @@ async function runSingleOperationTest(context, opName, testSpec) {
 		throw new Error(`Expected data for ${opName} should contain ${expectedLength} values but has ${expected.length}.`);
 	}
 
-	const actual = await readGraphOutput(context, graph, outputDescriptor);
+	const actual = await readGraphOutput(context, graph, outputDescriptor, 'output', inputTensors);
 	return compareWithTolerance(actual, expected, outputDescriptor.dataType);
 }
 

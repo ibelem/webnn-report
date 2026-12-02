@@ -168,7 +168,7 @@ function compareWithTolerance(actual, expected, dataType) {
 	return { pass: true };
 }
 
-async function readGraphOutput(context, graph, outputDescriptor, outputName = 'output') {
+async function readGraphOutput(context, graph, outputDescriptor, outputName = 'output', inputs = {}) {
 	const tensorDescriptor = {
 		dataType: outputDescriptor.dataType,
 		shape: outputDescriptor.shape,
@@ -201,7 +201,7 @@ async function readGraphOutput(context, graph, outputDescriptor, outputName = 'o
 
 	if (typeof context.dispatch === 'function' && typeof context.createTensor === 'function') {
 		const outputTensor = await context.createTensor(tensorDescriptor);
-		await context.dispatch(graph, {}, { [outputName]: outputTensor });
+		await context.dispatch(graph, inputs, { [outputName]: outputTensor });
 		const raw = await context.readTensor(outputTensor);
 		if (ArrayBuffer.isView(raw)) {
 			return convertTypedArray(raw);
