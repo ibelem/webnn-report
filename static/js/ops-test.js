@@ -103,7 +103,7 @@ async function runOperationTests(contextMap = {}) {
 			const meta = {};
 			const withDevices = text => {
 				const actual = Array.isArray(meta.devices) ? (meta.devices.join(', ') || 'none') : 'n/a';
-				return `${text}\nExpected device: ${device}\nActual device: ${actual}`;
+				return `${text}\nExpected device: ${device}\ngraph.devices: ${actual}`;
 			};
 			if (!context) {
 				setOperationStatus(device, op, 'na', withDevices(`WebNN ${device.toUpperCase()}: Not Supported - Context not available.`));

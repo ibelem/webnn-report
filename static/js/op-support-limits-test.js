@@ -3037,14 +3037,11 @@ function determineCandidateBackends(osInfo) {
       order.push('tflite');
       break;
     }
-    case 'windows': {
-      const major = osInfo.platformVersionMajor;
-      if (typeof major === 'number' && major >= 15) {
-        order.push('onnx');
-      }
+    case 'windows':
+      // Not gated on platformVersion: it can be missing or misreported, and the limits are the stronger signal.
+      order.push('onnx');
       order.push('tflite');
       break;
-    }
     default:
       order.push('tflite');
       break;
@@ -3080,46 +3077,61 @@ async function backendDetection(limits) {
   const candidateOrder = determineCandidateBackends(osInfo);
 
   const heuristics = [];
+  const addSignal = (id, reason, confidence) => heuristics.push({ id, reason, confidence });
 
-  if (layout === 'nhwc') {
-    heuristics.push({
-      id: 'tflite',
-      reason: 'preferredInputLayout is NHWC (channels-last), matching the TensorFlow Lite backend defaults.',
-      confidence: 'high'
-    });
+  // Chromium's ONNX Runtime backend uses NCHW, rank up to 8 and 4-bit types; TFLite and Core ML use NHWC.
+  if (layout === 'nchw') {
+    addSignal('onnx', 'preferredInputLayout is NCHW (channels-first), used by the ONNX Runtime backend.', 'medium');
+  }
+
+  if (inputTypes.has('uint4') || inputTypes.has('int4') || constantTypes.has('uint4') || constantTypes.has('int4')) {
+    addSignal('onnx', '4-bit tensor data types are exposed, which is characteristic of the ONNX Runtime backend.', 'medium');
+  }
+
+  if (typeof inputRankMax === 'number' && inputRankMax >= 8) {
+    addSignal('onnx', `Input tensors support rank up to ${inputRankMax}, consistent with ONNX Runtime limits.`, 'medium');
   }
 
   const coremlAllowed = ['float32', 'float16', 'int32'];
   const onlyCoremlTypes = inputTypes.size > 0 && Array.from(inputTypes).every(type => coremlAllowed.includes(type));
   if (onlyCoremlTypes && (inputRankMax === undefined || inputRankMax <= 5)) {
-    heuristics.push({
-      id: 'coreml',
-      reason: 'Input tensors are limited to float16/float32/int32 with max rank <= 5, consistent with Core ML limits.',
-      confidence: 'medium'
-    });
+    addSignal('coreml', 'Input tensors are limited to float16/float32/int32 with max rank <= 5, consistent with Core ML limits.', 'medium');
   }
 
-  if (inputTypes.has('uint4') || inputTypes.has('int4') || constantTypes.has('uint4') || constantTypes.has('int4')) {
-    heuristics.push({
-      id: 'onnx',
-      reason: '4-bit tensor data types are exposed, which is characteristic of the ONNX Runtime backend.',
-      confidence: 'medium'
-    });
+  if (layout === 'nhwc') {
+    // NHWC is shared with Core ML, so it only decides on platforms where Core ML is not a candidate.
+    addSignal('tflite', 'preferredInputLayout is NHWC (channels-last), matching the LiteRT (TensorFlow Lite) backend defaults.',
+      candidateOrder.includes('coreml') ? 'low' : 'high');
   }
 
-  const matchedHeuristic = heuristics.find(h => candidateOrder.includes(h.id));
-  const backendId = matchedHeuristic?.id ?? candidateOrder[0] ?? 'unknown';
+  const confidenceWeight = { high: 3, medium: 2, low: 1 };
+  const scoreOf = id => heuristics
+    .filter(h => h.id === id)
+    .reduce((total, h) => total + confidenceWeight[h.confidence], 0);
+
+  let backendId = candidateOrder[0] ?? 'unknown';
+  let bestScore = 0;
+  for (const id of candidateOrder) {
+    const score = scoreOf(id);
+    if (score > bestScore) {
+      bestScore = score;
+      backendId = id;
+    }
+  }
   const backendName = backendLabels[backendId] ?? backendId;
 
-  let confidence = matchedHeuristic?.confidence ?? 'low';
-  let reason = matchedHeuristic?.reason ?? 'Selected from OS-specific fallback order.';
-
-  if (!matchedHeuristic && backendId === 'unknown') {
-    reason = 'Unable to determine backend from available limits and OS hints.';
+  const matched = bestScore > 0 ? heuristics.filter(h => h.id === backendId) : [];
+  let confidence = 'low';
+  if (matched.length) {
+    confidence = matched.reduce((best, h) => (confidenceWeight[h.confidence] > confidenceWeight[best] ? h.confidence : best), 'low');
+    if (matched.length > 1 && confidence === 'medium') {
+      confidence = 'high';
+    }
   }
+  let reason = matched.length ? matched.map(h => h.reason).join(' ') : 'Selected from OS-specific fallback order.';
 
-  if (matchedHeuristic && heuristics.filter(h => h.id === matchedHeuristic.id).length > 1) {
-    confidence = 'medium';
+  if (!matched.length && backendId === 'unknown') {
+    reason = 'Unable to determine backend from available limits and OS hints.';
   }
 
   const result = {
