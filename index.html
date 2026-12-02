@@ -113,6 +113,7 @@
           <div class="value" id="graph-devices-ops-cpu"></div>
           <div class="item">npu</div>
           <div class="value" id="graph-devices-ops-npu"></div>
+          <div class="note">not reported: the ONNX Runtime (Windows ML) backend does not report graph.devices yet. On Windows ML an NPU request is only served by an NPU on Intel Lunar Lake, Panther Lake or Wildcat Lake (OpenVINO EP); otherwise it falls back to GPU or CPU without an error.</div>
         </div>
       </div>
     </div>
