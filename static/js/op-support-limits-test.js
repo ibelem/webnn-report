@@ -1,3 +1,4 @@
+// int4 and uint4 are not in the current WebNN spec, but Chromium still exposes them: LiteRT has int4 (uint4 only as a dequantizeLinear constant), ONNX Runtime has both.
 const opSupportLimitsDefinedInSpec = {
   "abs": {
     "input": {
@@ -3071,7 +3072,6 @@ async function backendDetection(limits) {
     ? data.preferredInputLayout.toLowerCase()
     : '';
   const inputTypes = new Set(Array.isArray(data.input?.dataTypes) ? data.input.dataTypes : []);
-  const constantTypes = new Set(Array.isArray(data.constant?.dataTypes) ? data.constant.dataTypes : []);
   const inputRankMax = data.input?.rankRange?.max;
 
   const candidateOrder = determineCandidateBackends(osInfo);
@@ -3079,29 +3079,26 @@ async function backendDetection(limits) {
   const heuristics = [];
   const addSignal = (id, reason, confidence) => heuristics.push({ id, reason, confidence });
 
-  // Chromium's ONNX Runtime backend uses NCHW, rank up to 8 and 4-bit types; TFLite and Core ML use NHWC.
-  if (layout === 'nchw') {
-    addSignal('onnx', 'preferredInputLayout is NCHW (channels-first), used by the ONNX Runtime backend.', 'medium');
-  }
-
-  if (inputTypes.has('uint4') || inputTypes.has('int4') || constantTypes.has('uint4') || constantTypes.has('int4')) {
-    addSignal('onnx', '4-bit tensor data types are exposed, which is characteristic of the ONNX Runtime backend.', 'medium');
-  }
-
-  if (typeof inputRankMax === 'number' && inputRankMax >= 8) {
-    addSignal('onnx', `Input tensors support rank up to ${inputRankMax}, consistent with ONNX Runtime limits.`, 'medium');
-  }
-
-  const coremlAllowed = ['float32', 'float16', 'int32'];
-  const onlyCoremlTypes = inputTypes.size > 0 && Array.from(inputTypes).every(type => coremlAllowed.includes(type));
-  if (onlyCoremlTypes && (inputRankMax === undefined || inputRankMax <= 5)) {
-    addSignal('coreml', 'Input tensors are limited to float16/float32/int32 with max rank <= 5, consistent with Core ML limits.', 'medium');
-  }
-
+  // From Chromium services/webnn: LiteRT is the only NHWC backend. Core ML and ONNX Runtime are NCHW; Core ML caps
+  // tensors at rank 5 while ONNX Runtime allows rank 8 and uint4 inputs, which LiteRT never exposes as input.
+  // int4, rank 8 and the byte-length limit alone are shared by LiteRT and ONNX Runtime, so they are not used.
   if (layout === 'nhwc') {
-    // NHWC is shared with Core ML, so it only decides on platforms where Core ML is not a candidate.
-    addSignal('tflite', 'preferredInputLayout is NHWC (channels-last), matching the LiteRT (TensorFlow Lite) backend defaults.',
-      candidateOrder.includes('coreml') ? 'low' : 'high');
+    addSignal('tflite', 'preferredInputLayout is NHWC (channels-last); LiteRT is the only WebNN backend using it.', 'high');
+  }
+
+  if (layout === 'nchw') {
+    addSignal('onnx', 'preferredInputLayout is NCHW (channels-first), used by ONNX Runtime and Core ML.', 'low');
+    addSignal('coreml', 'preferredInputLayout is NCHW (channels-first), used by ONNX Runtime and Core ML.', 'low');
+    if (typeof inputRankMax === 'number' && inputRankMax >= 8) {
+      addSignal('onnx', `Input tensors support rank up to ${inputRankMax}; Core ML is limited to rank 5.`, 'high');
+    }
+    if (typeof inputRankMax === 'number' && inputRankMax <= 5) {
+      addSignal('coreml', `Input tensors are limited to rank ${inputRankMax}, matching Core ML.`, 'high');
+    }
+  }
+
+  if (inputTypes.has('uint4')) {
+    addSignal('onnx', 'uint4 is exposed as an input data type, which only the ONNX Runtime backend does.', 'high');
   }
 
   const confidenceWeight = { high: 3, medium: 2, low: 1 };

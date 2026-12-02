@@ -143,27 +143,47 @@ function product(shape) {
 	return shape.reduce((total, dim) => total * dim, 1);
 }
 
-function compareWithTolerance(actual, expected, dataType) {
+// Maps a float to an integer such that adjacent representable values differ by 1.
+function floatUlpOrdinal(value, dataType) {
+	if (dataType === 'float16') {
+		const bits = typeof Float16Array === 'function'
+			? new Uint16Array(Float16Array.of(value).buffer)[0]
+			: toFloat16Bits(value);
+		return (bits & 0x8000) ? -(bits & 0x7fff) : bits;
+	}
+	const view = new Int32Array(new Float32Array([value]).buffer);
+	return view[0] < 0 ? -(view[0] & 0x7fffffff) : view[0];
+}
+
+// tolerance: { metricType: 'ULP' | 'ATOL', value }, matching the WPT conformance metrics.
+function compareWithTolerance(actual, expected, dataType, tolerance = { metricType: 'ULP', value: 0 }) {
 	if (actual.length !== expected.length) {
 		return { pass: false, message: `Length mismatch (${actual.length} vs ${expected.length})` };
 	}
-	const isFloat = dataType.startsWith('float');
-	const tolerance = dataType === 'float16' ? 1e-2 : 1e-3;
+	const isFloat = dataType === 'float16' || dataType === 'float32';
 	const decodeFloat16 = value => (usesFloat16BitPacking ? float16BitsToNumber(value) : value);
 	for (let i = 0; i < actual.length; i += 1) {
 		const lhs = dataType === 'float16' ? decodeFloat16(actual[i]) : actual[i];
 		const rhs = dataType === 'float16' ? decodeFloat16(expected[i]) : expected[i];
-		if (isFloat) {
-			if (!Number.isFinite(lhs) || !Number.isFinite(rhs)) {
-				if (lhs !== rhs) {
-					return { pass: false, message: `Non-finite mismatch at ${i}: expected ${rhs}, got ${lhs}` };
-				}
-			} else if (Math.abs(lhs - rhs) > tolerance) {
-				return { pass: false, message: `Mismatch at ${i}: expected ${rhs}, got ${lhs}` };
-			}
-		} else if (lhs !== rhs) {
-			return { pass: false, message: `Mismatch at ${i}: expected ${rhs}, got ${lhs}` };
+		const mismatch = detail => ({ pass: false, message: `Mismatch at ${i}: expected ${rhs}, got ${lhs}${detail}` });
+		if (!isFloat) {
+			if (Math.abs(lhs - rhs) > (tolerance.value || 0)) return mismatch('');
+			continue;
 		}
+		if (Number.isNaN(lhs) || Number.isNaN(rhs)) {
+			if (Number.isNaN(lhs) !== Number.isNaN(rhs)) return mismatch('');
+			continue;
+		}
+		if (!Number.isFinite(lhs) || !Number.isFinite(rhs)) {
+			if (lhs !== rhs) return mismatch('');
+			continue;
+		}
+		if (tolerance.metricType === 'ATOL') {
+			if (Math.abs(lhs - rhs) > tolerance.value) return mismatch(` (atol ${tolerance.value})`);
+			continue;
+		}
+		const distance = Math.abs(floatUlpOrdinal(lhs, dataType) - floatUlpOrdinal(rhs, dataType));
+		if (distance > tolerance.value) return mismatch(` (${distance} ULP > ${tolerance.value})`);
 	}
 	return { pass: true };
 }

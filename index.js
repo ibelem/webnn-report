@@ -60,7 +60,7 @@ function buildOpSupportLimitsGrid() {
       className: 'int',
       entries: [
         { type: 'int32', label: 'i32' },
-        { type: 'int4', label: 'i4' },
+        { type: 'int4', label: 'i4', note: 'not in the WebNN spec, but exposed by Chromium LiteRT and ONNX Runtime' },
         { type: 'int64', label: 'i64' },
         { type: 'int8', label: 'i8' }
       ]
@@ -69,7 +69,7 @@ function buildOpSupportLimitsGrid() {
       className: 'uint',
       entries: [
         { type: 'uint32', label: 'u32' },
-        { type: 'uint4', label: 'u4' },
+        { type: 'uint4', label: 'u4', note: 'not in the WebNN spec, but exposed by Chromium ONNX Runtime (LiteRT: dequantizeLinear constant only)' },
         { type: 'uint64', label: 'u64' },
         { type: 'uint8', label: 'u8' }
       ]
@@ -82,7 +82,7 @@ function buildOpSupportLimitsGrid() {
     group.entries.forEach(entry => {
       const headerCell = document.createElement('div');
       headerCell.className = 'header';
-      headerCell.title = entry.type;
+      headerCell.title = entry.note ? `${entry.type} (${entry.note})` : entry.type;
       headerCell.textContent = entry.label;
       wrapper.appendChild(headerCell);
     });
@@ -245,7 +245,7 @@ function buildOpSupportLimitsGrid() {
       const noteIcon = document.createElement('span');
       noteIcon.className = 'fail';
       noteRow.appendChild(noteIcon);
-      noteRow.appendChild(document.createTextNode('Allowed data types in WebNN Spec'));
+      noteRow.appendChild(document.createTextNode('Allowed data types in WebNN Spec and Chromium'));
       card.appendChild(noteRow);
   };
 
